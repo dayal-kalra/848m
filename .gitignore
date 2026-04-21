@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Dataset and heavy artifacts
+objectfolder/
+ckpts/
+
+# Training outputs and cluster logs
+out/
+err/
+
+# Optional local outputs (uncomment if you do not want these tracked)
+# results/
+# plots/

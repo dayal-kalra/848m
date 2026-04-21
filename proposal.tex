@@ -1,0 +1,48 @@
+\section{Motivation}
+
+Multimodal models are typically trained by combining all modalities with a combined loss function. 
+%
+This assumes that each modality contributes gradients at the same rate, which may not hold in practice. 
+%
+Vision, audio, and touch sensors differ substantially in signal strength, noise characteristics, and semantics. 
+%
+When trained jointly from scratch, models focus more on the dominant modality (typically vision) and underutilize weaker ones. 
+%
+This phenomenon can result in a model that is multimodal in architecture but effectively unimodal in behavior.
+
+In this course project, we analyze whether the order, rate, and frequency with which modalities are introduced during training affect the quality and balance of learned representations. 
+%
+We hypothesize that a curriculum aware of per-modality learning dynamics will produce more balanced representations and higher overall accuracy.
+
+\section{Proposed analysis}
+We study different axes of multimodal training curriculum, each independently controlled:
+
+\begin{enumerate}
+    \item \textbf{Modality introduction order:} We compare joint training all modalities together against staged introduction: begin with vision alone, then add audio, then touch. We test two types of orderings: strong-to-weak (vision → audio → touch) and weak-to-strong (touch → audio → vision) to determine whether a warm-started dominant modality helps or hurts weaker ones.
+    % \item \textbf{Per-modality sampling:} Rather than drawing 
+    % each modality with equal probability, we analyze whether uneven sampling is preferred. This approach is equivalent to changing the speed of learning a modality, as sampling ratios can be viewed as per-modality learning rates.
+    \item \textbf{Modality sampling frequency:} We vary how often each modality is used during optimization. For example, vision may be included in every training step, while audio or touch may appear only every $k$ steps, or vice versa. We aim to understand whether interleaving modalities at different frequencies changes representation balance or convergence behavior.
+\end{enumerate}
+
+
+% \section{Experimental Setup and Expected Outcomes}
+
+\paragraph{Experimental Setup}
+
+We will evaluate our hypothesis in a multimodal classification setting with three modalities: vision, audio, and touch. 
+All experiments use the same model architecture, optimizer, and total training budget, so the only difference is the training curriculum.
+
+We compare the following settings: joint training, staged training, and frequency-controlled updates.
+We will report overall test accuracy, as well as per-modality accuracy when only one modality is available at test time. 
+This allows us to measure both final task performance and how much the model actually learns from each modality.
+
+\section{Expected Outcomes}
+We expect standard joint training to favor the dominant modality, likely vision, and to underuse weaker modalities such as audio and touch. 
+As a result, it may achieve reasonable overall accuracy while still learning unbalanced representations.
+
+We hypothesize that curriculum-based training will improve modality balance. 
+In particular, staged introduction or biased sampling may help weaker modalities develop useful representations before being overshadowed by stronger ones. 
+We expect these methods to improve per-modality performance and potentially improve full multimodal accuracy as well.
+
+More broadly, this project aims to show that multimodal training is sensitive to curriculum design, and that treating all modalities equally throughout training may not be the best strategy.
+
